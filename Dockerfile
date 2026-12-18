@@ -36,9 +36,6 @@ RUN set -xe && \
     cd .. && \
     git clone https://github.com/tindy2013/subconverter --branch="v0.9.0" --depth=1 && \
     cd subconverter && \
-    python3 -m ensurepip && \
-    python3 -m pip install gitpython && \
-    python3 scripts/update_rules.py -c scripts/rules_config.conf && \
     cmake -DCMAKE_BUILD_TYPE=Release . && \
     make -j $THREADS
 FROM alpine:3.16
